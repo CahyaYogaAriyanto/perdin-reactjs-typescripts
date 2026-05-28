@@ -144,7 +144,7 @@ export function ApprovalPage() {
                     <div>
                       <p className="text-gray-500 dark:text-gray-400">Total Uang Saku</p>
                       <p className="font-medium text-primary-600 dark:text-primary-400">
-                        {formatCurrency(trip.totalAllowance)}
+                        {formatCurrency(trip.totalAllowance, trip.currency)}
                       </p>
                     </div>
                   </div>
@@ -159,7 +159,7 @@ export function ApprovalPage() {
                     <div className="flex justify-between">
                       <span className="text-gray-600 dark:text-gray-400">Uang saku per hari:</span>
                       <span className="font-medium text-gray-900 dark:text-gray-100">
-                        {formatCurrency(trip.dailyAllowance)}
+                        {formatCurrency(trip.dailyAllowance, trip.currency)}
                       </span>
                     </div>
                     <div className="flex justify-between">
@@ -171,7 +171,7 @@ export function ApprovalPage() {
                     <div className="flex justify-between pt-2 border-t border-primary-200 dark:border-primary-800">
                       <span className="font-semibold text-gray-900 dark:text-gray-100">Total:</span>
                       <span className="font-semibold text-primary-600 dark:text-primary-400">
-                        {formatCurrency(trip.totalAllowance)}
+                        {formatCurrency(trip.totalAllowance, trip.currency)}
                       </span>
                     </div>
                   </div>

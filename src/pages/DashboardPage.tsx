@@ -27,15 +27,25 @@ export function DashboardPage() {
     ? trips.filter(t => t.userId === user.id)
     : trips;
     
+  // Calculate total allowance by currency
+  const allowanceByCurrency = userTrips
+    .filter(t => t.status === 'APPROVED')
+    .reduce((acc, t) => {
+      if (t.currency === 'USD') {
+        acc.USD += t.totalAllowance;
+      } else {
+        acc.IDR += t.totalAllowance;
+      }
+      return acc;
+    }, { IDR: 0, USD: 0 });
+
   const stats = {
     total: userTrips.length,
     pending: userTrips.filter(t => t.status === 'PENDING').length,
     approved: userTrips.filter(t => t.status === 'APPROVED').length,
     rejected: userTrips.filter(t => t.status === 'REJECTED').length,
     cities: cities.length,
-    totalAllowance: userTrips
-      .filter(t => t.status === 'APPROVED')
-      .reduce((sum, t) => sum + t.totalAllowance, 0),
+    allowanceByCurrency,
   };
   
   const statCards = [
@@ -81,7 +91,7 @@ export function DashboardPage() {
       },
       {
         title: 'Total Uang Saku',
-        value: stats.totalAllowance,
+        value: stats.allowanceByCurrency,
         icon: TrendingUp,
         color: 'from-indigo-500 to-indigo-600',
         trend: '+25%',
@@ -118,8 +128,14 @@ export function DashboardPage() {
                       {stat.title}
                     </p>
                     <p className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-                      {typeof stat.value === 'number' && stat.title === 'Total Uang Saku' 
-                        ? formatCurrency(stat.value) 
+                      {stat.title === 'Total Uang Saku' 
+                        ? (
+                          <div className="space-y-1">
+                            {stat.value.IDR > 0 && <div>{formatCurrency(stat.value.IDR, 'IDR')}</div>}
+                            {stat.value.USD > 0 && <div>{formatCurrency(stat.value.USD, 'USD')}</div>}
+                            {stat.value.IDR === 0 && stat.value.USD === 0 && <div>Rp 0</div>}
+                          </div>
+                        )
                         : stat.value}
                     </p>
                     <div className="flex items-center mt-2">

@@ -219,7 +219,7 @@ export function TripsPage() {
                         <div>
                           <p className="text-gray-500 dark:text-gray-400">Uang Saku</p>
                           <p className="font-medium text-gray-900 dark:text-gray-100">
-                            {formatCurrency(trip.totalAllowance)}
+                            {formatCurrency(trip.totalAllowance, trip.currency)}
                           </p>
                         </div>
                       </div>
@@ -339,13 +339,13 @@ export function TripsPage() {
                   <div>
                     <p className="text-sm text-gray-600 dark:text-gray-400">Total Uang Saku</p>
                     <p className="text-lg font-semibold text-primary-600 dark:text-primary-400">
-                      {formatCurrency(preview.totalAllowance)}
+                      {formatCurrency(preview.totalAllowance, preview.currency)}
                     </p>
                   </div>
                 </div>
                 <div className="mt-4 pt-4 border-t border-primary-200 dark:border-primary-800">
                   <p className="text-sm text-gray-600 dark:text-gray-400">
-                    Uang saku per hari: <span className="font-semibold">{formatCurrency(preview.dailyAllowance)}</span>
+                    Uang saku per hari: <span className="font-semibold">{formatCurrency(preview.dailyAllowance, preview.currency)}</span>
                   </p>
                 </div>
               </CardContent>
