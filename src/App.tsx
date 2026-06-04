@@ -12,7 +12,6 @@ import { useAuthStore } from './store/authStore';
 
 function App() {
   const { isAuthenticated } = useAuthStore();
-  
   return (
     <BrowserRouter>
       <Toaster 
@@ -21,14 +20,12 @@ function App() {
         closeButton
         theme="light"
       />
-      
       <Routes>
         {/* Public Routes */}
         <Route 
           path="/login" 
           element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <LoginPage />} 
         />
-        
         {/* Protected Routes */}
         <Route
           path="/dashboard"
@@ -84,14 +81,10 @@ function App() {
             </ProtectedRoute>
           }
         />
-        
-        {/* Default Route */}
         <Route 
           path="/" 
           element={<Navigate to={isAuthenticated ? "/dashboard" : "/login"} replace />} 
         />
-        
-        {/* 404 */}
         <Route 
           path="*" 
           element={<Navigate to={isAuthenticated ? "/dashboard" : "/login"} replace />} 

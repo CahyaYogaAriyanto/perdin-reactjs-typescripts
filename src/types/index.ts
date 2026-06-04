@@ -96,3 +96,12 @@ export interface Activity {
   user: string;
   timestamp: string;
 }
+
+export type StatCard = {
+  title: string;
+  value: any;
+  icon: any;
+  color: string;
+  trend: string;
+  isImage?: boolean;
+};

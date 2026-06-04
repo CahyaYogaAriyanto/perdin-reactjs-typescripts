@@ -30,7 +30,6 @@ export const DUMMY_USERS: User[] = [
 
 // Dummy Cities - Comprehensive Indonesian Cities (55 cities with varying distances)
 export const DUMMY_CITIES: City[] = [
-  // ========== JAWA (20 cities) ==========
   // DKI Jakarta & Sekitarnya - Jarak dekat 10-50 km
   { id: '1', name: 'Jakarta Pusat', latitude: -6.2088, longitude: 106.8456, province: 'DKI Jakarta', island: 'Jawa', isInternational: false, createdAt: '2024-01-01T00:00:00Z', updatedAt: '2024-01-01T00:00:00Z' },
   { id: '2', name: 'Tangerang', latitude: -6.1783, longitude: 106.6319, province: 'Banten', island: 'Jawa', isInternational: false, createdAt: '2024-01-01T00:00:00Z', updatedAt: '2024-01-01T00:00:00Z' },

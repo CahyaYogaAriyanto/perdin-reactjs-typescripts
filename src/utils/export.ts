@@ -12,9 +12,8 @@ declare module 'jspdf' {
   }
 }
 
-/**
- * Export business trips to Excel
- */
+
+//  Export business trips to Excel
 export function exportTripsToExcel(trips: BusinessTrip[], filename = 'perjalanan-dinas') {
   const data = trips.map((trip) => ({
     'Nama Pegawai': trip.userName,

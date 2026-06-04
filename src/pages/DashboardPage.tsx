@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import {
   Clock,
   CheckCircle,
@@ -16,6 +15,8 @@ import { useAuthStore } from '../store/authStore';
 import { formatCurrency } from '../utils/allowance';
 import { getRelativeTime } from '../utils/date';
 import logo from '../assets/logo.png';
+import { motion } from 'framer-motion';
+import type { StatCard } from '../types';
 
 export function DashboardPage() {
   const { trips, activities } = useTripStore();
@@ -48,7 +49,7 @@ export function DashboardPage() {
     allowanceByCurrency,
   };
   
-  const statCards = [
+  const statCards: StatCard[] = [
     {
       title: 'Total Pengajuan',
       value: stats.total,

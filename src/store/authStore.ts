@@ -27,20 +27,17 @@ export const useAuthStore = create<AuthState>()(
           const userStore = useUserStore.getState();
           userStore.initializeUsers();
           const user = userStore.getUserById(credential.userId);
-          
           if (user) {
             set({ user, isAuthenticated: true });
             return true;
           }
         }
-        
         return false;
       },
       
       logout: () => {
         set({ user: null, isAuthenticated: false });
       },
-      
       updateCurrentUser: (user: User) => {
         set({ user });
       },
